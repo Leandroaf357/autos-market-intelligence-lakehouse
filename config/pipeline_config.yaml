@@ -1,0 +1,27 @@
+project:
+  name: "autos_lakehouse_sdp"
+  source_dataset: "autos.csv"
+
+unity_catalog:
+  catalog: "autos_lakehouse"
+  schemas:
+    bronze: "bronze"
+    silver: "silver"
+    gold: "gold"
+  volume_path: "/Volumes/autos_lakehouse/bronze/raw_data"
+
+tables:
+  bronze: "autos_bronze"
+  silver: "autos_silver"
+  quarantine: "autos_quarantine"
+  gold:
+    brand_performance: "gold_brand_performance"
+    price_by_year_fuel: "gold_price_by_year_fuel"
+    seller_offer_analysis: "gold_seller_offer_analysis"
+
+quality_rules:
+  min_price: 100
+  max_price: 500000
+  min_registration_year: 1950
+  max_registration_year: 2026
+  max_power_ps: 1500
